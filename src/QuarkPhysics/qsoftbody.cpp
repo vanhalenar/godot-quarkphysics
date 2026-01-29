@@ -311,15 +311,14 @@ void QSoftBody::ApplyShapeMatching()
 		
 		QVector averagePosition;
 		float averageRotation;
-		if(enableShapeMatchingFixedTransform){
-			averagePosition=shapeMatchingFixedPosition;
-			averageRotation=-shapeMatchingFixedRotation;
-		}else{
-			auto averagePositionAndRotation=QMesh::GetAveragePositionAndRotation(particles);
-			averagePosition=averagePositionAndRotation.first;
-			averageRotation=averagePositionAndRotation.second;
+		auto averagePositionAndRotation=QMesh::GetAveragePositionAndRotation(particles);
+		averagePosition=averagePositionAndRotation.first;
+		averageRotation=averagePositionAndRotation.second;
 
-		}
+		if (enableShapeMatchingFixedPosition)
+			averagePosition=shapeMatchingFixedPosition;
+		if (enableShapeMatchingFixedRotation)
+			averageRotation=-shapeMatchingFixedRotation;
 
 		vector<QVector> matchingPositions=QMesh::GetMatchingParticlePositions(particles,averagePosition,averageRotation);	
 

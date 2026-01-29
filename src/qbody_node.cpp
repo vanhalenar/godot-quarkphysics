@@ -75,8 +75,10 @@ void QBodyNode::on_post_enter_tree() {
             //print_line("Resetting area preserving enabled.");
             if(sb->GetAreaPreservingEnabled())
                 sb->SetAreaPreservingEnabled(true);
-            if(sb->GetShapeMatchingFixedTransformEnabled()==true ){
+            if(sb->GetShapeMatchingFixedPositionEnabled()==true){
                 sb->SetShapeMatchingFixedPosition( QVector(get_global_position().x,get_global_position().y) );
+            }
+            if(sb->GetShapeMatchingFixedRotationEnabled()==true){
                 sb->SetShapeMatchingFixedRotation(get_global_rotation() );
             }
                 

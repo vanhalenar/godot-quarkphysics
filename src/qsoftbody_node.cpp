@@ -14,7 +14,8 @@ void QSoftBodyNode::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_passivation_of_internal_springs_enabled"), &QSoftBodyNode::get_passivation_of_internal_springs_enabled );   
     ClassDB::bind_method(D_METHOD("get_shape_matching_enabled"), &QSoftBodyNode::get_shape_matching_enabled );   
     ClassDB::bind_method(D_METHOD("get_shape_matching_rate"), &QSoftBodyNode::get_shape_matching_rate );   
-    ClassDB::bind_method(D_METHOD("get_shape_matching_fixed_transform_enabled"), &QSoftBodyNode::get_shape_matching_fixed_transform_enabled );
+    ClassDB::bind_method(D_METHOD("get_shape_matching_fixed_position_enabled"), &QSoftBodyNode::get_shape_matching_fixed_position_enabled );
+    ClassDB::bind_method(D_METHOD("get_shape_matching_fixed_rotation_enabled"), &QSoftBodyNode::get_shape_matching_fixed_rotation_enabled );
     ClassDB::bind_method(D_METHOD("get_shape_matching_fixed_position"), &QSoftBodyNode::get_shape_matching_fixed_position );
     ClassDB::bind_method(D_METHOD("get_shape_matching_fixed_rotation"), &QSoftBodyNode::get_shape_matching_fixed_rotation );
     ClassDB::bind_method(D_METHOD("get_particle_spesific_mass"), &QSoftBodyNode::get_particle_spesific_mass );   
@@ -31,7 +32,8 @@ void QSoftBodyNode::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_passivation_of_internal_springs_enabled","value"), &QSoftBodyNode::set_passivation_of_internal_springs_enabled );   
     ClassDB::bind_method(D_METHOD("set_shape_matching_enabled","value"), &QSoftBodyNode::set_shape_matching_enabled );   
     ClassDB::bind_method(D_METHOD("set_shape_matching_rate","value"), &QSoftBodyNode::set_shape_matching_rate );   
-    ClassDB::bind_method(D_METHOD("set_shape_matching_fixed_transform_enabled","value"), &QSoftBodyNode::set_shape_matching_fixed_transform_enabled );   
+    ClassDB::bind_method(D_METHOD("set_shape_matching_fixed_position_enabled","value"), &QSoftBodyNode::set_shape_matching_fixed_position_enabled );   
+    ClassDB::bind_method(D_METHOD("set_shape_matching_fixed_rotation_enabled","value"), &QSoftBodyNode::set_shape_matching_fixed_rotation_enabled );   
     ClassDB::bind_method(D_METHOD("set_shape_matching_fixed_position","value"), &QSoftBodyNode::set_shape_matching_fixed_position );   
     ClassDB::bind_method(D_METHOD("set_shape_matching_fixed_rotation","value"), &QSoftBodyNode::set_shape_matching_fixed_rotation );   
     ClassDB::bind_method(D_METHOD("set_particle_spesific_mass","value"), &QSoftBodyNode::set_particle_spesific_mass );   
@@ -49,7 +51,8 @@ void QSoftBodyNode::_bind_methods() {
     ADD_GROUP("Shape Matching","");
     ADD_PROPERTY( PropertyInfo(Variant::BOOL,"shape_matching"), "set_shape_matching_enabled","get_shape_matching_enabled" );
     ADD_PROPERTY( PropertyInfo(Variant::FLOAT,"shape_matching_rate"), "set_shape_matching_rate","get_shape_matching_rate" );
-    ADD_PROPERTY( PropertyInfo(Variant::BOOL,"shape_matching_fixed_transform"), "set_shape_matching_fixed_transform_enabled","get_shape_matching_fixed_transform_enabled" );
+    ADD_PROPERTY( PropertyInfo(Variant::BOOL,"shape_matching_fixed_position"), "set_shape_matching_fixed_position_enabled","get_shape_matching_fixed_position_enabled" );
+    ADD_PROPERTY( PropertyInfo(Variant::BOOL,"shape_matching_fixed_rotation"), "set_shape_matching_fixed_rotation_enabled","get_shape_matching_fixed_rotation_enabled" );
     ADD_GROUP("Particle-Specific Mass","");
     ADD_PROPERTY( PropertyInfo(Variant::BOOL,"particle_spesific_mass"), "set_particle_spesific_mass_enabled","get_particle_spesific_mass_enabled" );
     ADD_PROPERTY( PropertyInfo(Variant::FLOAT,"particle_spesific_mass_value"), "set_particle_spesific_mass","get_particle_spesific_mass" );
@@ -107,9 +110,14 @@ float QSoftBodyNode::get_shape_matching_rate() {
     return sb->GetShapeMatchingRate();
 }
 
-bool QSoftBodyNode::get_shape_matching_fixed_transform_enabled() {
+bool QSoftBodyNode::get_shape_matching_fixed_position_enabled() {
     QSoftBody *sb=static_cast<QSoftBody*>(bodyObject);
-	return sb->GetShapeMatchingFixedTransformEnabled();
+	return sb->GetShapeMatchingFixedPositionEnabled();
+}
+
+bool QSoftBodyNode::get_shape_matching_fixed_rotation_enabled() {
+    QSoftBody *sb=static_cast<QSoftBody*>(bodyObject);
+	return sb->GetShapeMatchingFixedRotationEnabled();
 }
 
 Vector2 QSoftBodyNode::get_shape_matching_fixed_position() {
@@ -195,10 +203,17 @@ QSoftBodyNode *QSoftBodyNode::set_shape_matching_rate(float value) {
     return this;
 }
 
-QSoftBodyNode *QSoftBodyNode::set_shape_matching_fixed_transform_enabled(bool value) {
+QSoftBodyNode *QSoftBodyNode::set_shape_matching_fixed_position_enabled(bool value) {
 	QSoftBody *sb=static_cast<QSoftBody*>(bodyObject);
-    sb->SetShapeMatchingFixedTransformEnabled(value);
+    sb->SetShapeMatchingFixedPositionEnabled(value);
     set_shape_matching_fixed_position(get_global_position() );
+    cout<<"shape matching fixed position:"<<get_global_position().x<<","<<get_global_position().y<<endl;
+    return this;
+}
+
+QSoftBodyNode *QSoftBodyNode::set_shape_matching_fixed_rotation_enabled(bool value) {
+	QSoftBody *sb=static_cast<QSoftBody*>(bodyObject);
+    sb->SetShapeMatchingFixedRotationEnabled(value);
     set_shape_matching_fixed_rotation(get_global_rotation() );
     cout<<"shape matching fixed position:"<<get_global_position().x<<","<<get_global_position().y<<endl;
     return this;

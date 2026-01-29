@@ -55,7 +55,8 @@ class QSoftBody : public QBody
 	bool enableShapeMatching=false;
 	float shapeMatchingRate=0.4f;
 	bool ApplyShapeMatchingInternals=false;
-	bool enableShapeMatchingFixedTransform=false;
+	bool enableShapeMatchingFixedPosition=false;
+	bool enableShapeMatchingFixedRotation=false;
 	QVector shapeMatchingFixedPosition=QVector::Zero();
 	float shapeMatchingFixedRotation=0.0f;
 
@@ -171,14 +172,23 @@ public:
 		return this;
 	}
 
-	/** Sets whether you will be able to determine the position and rotation of the target shape when the shape matching feature is active. If set to true, you will be able to adjust the position and rotation values of the target shape yourself. 
+	/** Sets whether you will be able to determine the rotation of the target shape when the shape matching feature is active. If set to true, you will be able to adjust the rotation values of the target shape yourself. 
 	 * @param value A value to set. 
 	 *  @return A pointer to the body itself.
 	 */
-	QSoftBody *SetShapeMatchingFixedTransformEnabled(bool value){
-		enableShapeMatchingFixedTransform=value;
-		shapeMatchingFixedPosition=GetPosition();
+	QSoftBody *SetShapeMatchingFixedRotationEnabled(bool value){
+		enableShapeMatchingFixedRotation=value;
 		shapeMatchingFixedRotation=GetRotation();
+		return this;
+	}
+	
+	/** Sets whether you will be able to determine the position of the target shape when the shape matching feature is active. If set to true, you will be able to adjust the position values of the target shape yourself. 
+	 * @param value A value to set. 
+	 *  @return A pointer to the body itself.
+	 */
+	QSoftBody *SetShapeMatchingFixedPositionEnabled(bool value){
+		enableShapeMatchingFixedPosition=value;
+		shapeMatchingFixedPosition=GetPosition();		
 		return this;
 	}
 
@@ -268,9 +278,14 @@ public:
 		return shapeMatchingRate;
 	}
 
-	/** Returns whether you will be able to determine the position and rotation of the target shape when the shape matching feature is active. If set to true, you will be able to adjust the position and rotation values of the target shape yourself.  */
-	bool GetShapeMatchingFixedTransformEnabled(){
-		return enableShapeMatchingFixedTransform;
+	/** Returns whether you will be able to determine the rotation of the target shape when the shape matching feature is active. If set to true, you will be able to adjust the rotation values of the target shape yourself.  */
+	bool GetShapeMatchingFixedRotationEnabled(){
+		return enableShapeMatchingFixedRotation;
+	}
+
+ 	/** Returns whether you will be able to determine the positon of the target shape when the shape matching feature is active. If set to true, you will be able to adjust the position values of the target shape yourself.  */
+	bool GetShapeMatchingFixedPositionEnabled(){
+		return enableShapeMatchingFixedPosition;
 	}
 
 	/** Returns the position of the target shape during shape matching if the fixed transform feature is active. */
